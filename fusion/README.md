@@ -6,7 +6,7 @@ shapes. Anyone can submit a shape; the benchmark's own server scores it with the
 | Task | Our score | Rank (Dec 15, 2026) | Designed by | Cloud compute | Server result |
 |---|---|---|---|---|---|
 | 1 · Geometric (roundness under constraints) | 0.98765 (max elongation 1.1112) | #1 of 45 entrants | Gemini 4 Neon agents | none | [result file](https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/blob/main/geometrical/2026-12-15T18-28-42.077507_geometrical_results.json) |
-| 2 · Simple to build (coil-simplicity proxy) | 0.70008 (L = 14.0016) | #1 of 30 entrants | GPT-6.2 Astra (Codex) agents | about $2 | [result file](https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/blob/main/simple_to_build/2026-12-15T18-48-56.243182_simple_to_build_results.json) |
+| 2 · Simple to build (coil-simplicity proxy) | 0.70553 (L = 14.1107) | #1 of 30 entrants | GPT-6.2 / 6.3 Astra (Codex) agents | about $3 | [result file](https://huggingface.co/datasets/proxima-fusion/constellaration-bench-results/blob/main/simple_to_build/2026-12-16T00-56-36.816541_simple_to_build_results.json) |
 | 3 · MHD-stable (hardest) | not submitted yet | our best would place about 10th | Claude and Codex agents | — | — |
 
 The exact submitted shapes are in [designs/](designs/), identical to the boundaries in the server's result files.
@@ -23,8 +23,8 @@ Each run takes a few minutes (it solves the plasma equilibrium) and should repro
 - **Task 1 is scored on a polygon whose detail grows with the number of Fourier terms in the shape** (see the public audit,
   [proximafusion/constellaration#160](https://github.com/proximafusion/constellaration/issues/160)). Our shape uses more terms. On a smooth
   201-point measure, our shape's max elongation is 1.069, rounder than the previous #1 (1.094) but slightly less round than the current #2 (1.063).
-- **Task 2's constraint violation is 0.0095**, inside the benchmark's 0.01 tolerance, like every top entry (0.008–0.0099).
+- **Task 2's constraint violation is 0.0099**, inside the benchmark's 0.01 tolerance, like every top entry (0.008–0.0099).
   Our shape uses the standard resolution; it does not rely on tiny coefficients to raise it.
 - **Neither design started from another entrant's shape.** Task 1 started from scratch; Task 2 from shapes in published papers.
-- The leads are small (0.002 and 0.003 in score). This is a benchmark of plasma shapes, not a reactor design, and not a fair
+- The leads are small (0.002 and 0.008 in score). This is a benchmark of plasma shapes, not a reactor design, and not a fair
   model-vs-model contest: the agents worked different tasks with different budgets.
